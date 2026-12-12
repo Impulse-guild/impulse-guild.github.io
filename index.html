@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Impulse — Story of Alicia Magic Team Guild</title>
+<link rel="icon" type="image/jpeg" href="logo.jpg">
+<style>
+:root{--bg:#000015;--card:rgba(255,255,255,.03);--brd:rgba(230,211,184,.18);--g:#E6D3B8;--g2:#F5E6CC;--t:#ECE9E4;--m:#9E9B95}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-y:scroll}
+body{background:var(--bg);color:var(--t);font-family:'Rajdhani',sans-serif;font-size:18px;line-height:1.6}
+header{position:sticky;top:0;z-index:100;background:rgba(0,0,21,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--brd)}
+.nav{max-width:1100px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--g2);font-weight:700;font-size:22px;letter-spacing:1px;cursor:pointer}
+.brand img{height:32px;border-radius:6px}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:20px}
+nav a{color:var(--m);text-decoration:none;font-weight:600;font-size:17px;letter-spacing:.5px;transition:.2s;cursor:pointer}
+nav a:hover,nav a.active{color:var(--g2)}
+.cta{padding:7px 16px;border:1px solid var(--g);border-radius:6px;color:var(--g2)!important;background:rgba(230,211,184,.08)}
+.cta:hover{background:var(--g);color:#000015!important}
+.tab{display:none}.tab.active{display:block}
+.hero{max-width:920px;margin:0 auto;padding:36px 24px 44px;text-align:center}
+.hero img{width:100%;max-width:740px;margin:0 auto 14px;display:block}
+.badge{display:inline-block;padding:4px 14px;border:1px solid var(--brd);border-radius:99px;font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--g);margin-bottom:16px}
+.hero p{max-width:720px;margin:0 auto 28px;font-size:20px;color:var(--m)}
+.btns{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
+.b1{padding:13px 32px;background:linear-gradient(135deg,#F2DFC1,#C7B093);color:#000015;font-weight:700;font-size:18px;text-decoration:none;border-radius:8px;cursor:pointer}
+.b2{padding:13px 28px;background:var(--card);border:1px solid var(--brd);color:var(--g2);font-weight:600;font-size:18px;text-decoration:none;border-radius:8px;cursor:pointer}
+.sec{max-width:1080px;margin:0 auto;padding:24px 24px 32px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;align-items:start}
+.card{background:var(--card);border:1px solid var(--brd);border-radius:14px;padding:30px}
+.card h2{font-size:25px;color:var(--g2);margin-bottom:18px;border-left:4px solid var(--g);padding-left:12px}
+ul.bl{list-style:none;display:flex;flex-direction:column;gap:12px}
+ul.bl li{position:relative;padding-left:20px}
+ul.bl li::before{content:"◆";position:absolute;left:0;top:1px;font-size:11px;color:var(--g)}
+ol.nm{padding-left:22px;display:flex;flex-direction:column;gap:12px}
+ol.nm li::marker{color:var(--g);font-weight:700}
+.note{margin-top:20px;padding-top:16px;border-top:1px solid var(--brd);font-size:16px;color:var(--m)}
+.note p{margin-bottom:8px}.note p:last-child{margin-bottom:0}
+.bc{text-align:center;padding:8px 24px 48px;font-size:17px;color:var(--m)}
+.bc a,.meta a{color:var(--g);text-decoration:none;border-bottom:1px solid rgba(230,211,184,.35)}
+.top{max-width:820px;margin:0 auto;padding:56px 24px 32px;text-align:center}
+.top img{height:64px;margin-bottom:14px}
+.top h1{font-size:38px;color:var(--g2);margin-bottom:12px}
+.top p{font-size:20px;color:var(--m)}
+.wrap{max-width:940px;margin:0 auto 56px;padding:0 24px;display:flex;flex-direction:column;gap:24px}
+.sc p{margin-bottom:16px;font-size:19px}.sc p:last-child{margin-bottom:0}
+.pil{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.p{background:var(--card);border:1px solid var(--brd);border-radius:14px;padding:26px}
+.p h3{font-size:21px;color:var(--g);margin-bottom:8px}
+.p p{font-size:17px;color:var(--m)}
+footer{border-top:1px solid var(--brd);padding:40px 24px;text-align:center}
+footer img{height:50px;margin-bottom:12px}
+.links{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:16px 0 20px}
+.links a{color:var(--g);text-decoration:none;font-weight:600;font-size:16px;padding:7px 16px;border:1px solid var(--brd);border-radius:8px;cursor:pointer}
+.meta{font-size:15px;color:var(--m)}
+@media(max-width:820px){.grid,.pil{grid-template-columns:1fr}.nav{justify-content:center}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <a onclick="st('home')" class="brand"><img src="logo.jpg" alt="Impulse"><span>Impulse</span></a>
+  <nav>
+    <a id="nh" onclick="st('home')" class="active">Home</a>
+    <a id="na" onclick="st('about')">About Guild</a>
+    <a data-u="dc" target="_blank" rel="noopener">Discord</a>
+    <a data-u="tw" target="_blank" rel="noopener">Twitch</a>
+    <a data-u="ig" target="_blank" rel="noopener">Instagram</a>
+    <a data-u="vk" target="_blank" rel="noopener">VK</a>
+    <a data-u="ap" target="_blank" rel="noopener" class="cta">Apply Now</a>
+  </nav>
+</div></header>
+<main>
+  <div id="ph" class="tab active">
+    <section class="hero">
+      <img src="banner.jpg" alt="Impulse Guild">
+      <div class="badge">STORY OF ALICIA • MAGIC TEAM</div>
+      <p>We’re a guild united by common interests and a shared passion for the game. We value a positive atmosphere, active involvement, and friendly teamwork within the guild. There is always room here for those who want to be part of the team, share knowledge, and spend time with like-minded players. Join our main roster and grow with a team that always has your back.</p>
+      <div class="btns">
+        <a data-u="ap" target="_blank" rel="noopener" class="b1">Fill out application</a>
+        <a onclick="st('about')" class="b2">Learn more about us</a>
+      </div>
+    </section>
+    <section class="sec"><div class="grid">
+      <div class="card">
+        <h2>We guarantee you</h2>
+        <ul class="bl">
+          <li>Responsible and experienced management</li>
+          <li>Training with other guilds, as well as VOD/mistake analysis</li>
+          <li>High daily activity within the guild</li>
+          <li>Help with breeding 100/100 potential horses</li>
+        </ul>
+        <div class="note">
+          <p>A trial run will be required before joining. We offer two options for completing the run, so you can choose the one that is most convenient and comfortable for you.</p>
+          <p><em>If the requirements above are not met during the trial, we reserve the right to refuse entry.</em></p>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Requirements for joining</h2>
+        <ol class="nm">
+          <li>17+ years old, no exceptions</li>
+          <li>Lvl 60+ <em>(exceptions possible)</em></li>
+          <li>Above-average skill. We need mechanically skilled players; we do not teach the game from scratch.</li>
+          <li>Horses with 90+ potential. Hybrids: 100/40, 90/50, 80/60, 70/70 — One Plus One; 60/80, 50/90, 40/100 — One Plus One / Lucky Charm. Full control — One Plus One, full speed — Lucky Charm. We prefer players who use hybrids.</li>
+          <li>High activity within the guild</li>
+          <li>Stable internet connection and a device that can handle the game without freezing or lagging.</li>
+        </ol>
+      </div>
+    </div></section>
+    <p class="bc">For any questions regarding recruitment, please DM <strong>@distinctions</strong> on Discord or contact <a data-u="vkp" target="_blank" rel="noopener">vk.ru/razau</a> on VK.</p>
+  </div>
+  <div id="pa" class="tab">
+    <section class="top">
+      <img src="logo.jpg" alt="Impulse">
+      <h1>About Impulse</h1>
+      <p>A guild aimed primarily at developing skills, tactical thinking, and quick reactions in Magic Team. With us, you can improve your game, enjoy comfortable gameplay, and participate in joint trainings. Our close-knit team will always support you and help in difficult situations.</p>
+    </section>
+    <section class="wrap">
+      <div class="card sc">
+        <p>We are an active, tight-knit guild united by a single goal: constant growth and achieving top results. For us, individual skill is just as important as solid teamwork, mutual support, and the ability to act as one in any situation.</p>
+        <p>We strive to refine our gameplay down to the smallest detail—sharpening our reaction times, developing strategic and tactical thinking, and pushing our overall skill level higher. We place a strong focus on joint training sessions, sharing experience, reviewing gameplay/VODs, and breeding 100/100 horses.</p>
+        <p>Our greatest strength is our roster, where everyone has each other's backs, contributes to our shared success, and pushes for new milestones. We value high activity, reliability, drive, and a genuine desire to improve.</p>
+        <p>We’re looking for players to join our main roster who share our mindset—those ready to grind, grow, and win alongside a team they can always count on!</p>
+      </div>
+      <div class="pil">
+        <div class="p"><h3>Tactical Precision</h3><p>Sharpening reaction times, developing strategic thinking, and refining gameplay down to the smallest detail through VOD and mistake reviews.</p></div>
+        <div class="p"><h3>United Roster</h3><p>A close-knit team where everyone has each other's backs, shares knowledge, and acts as one in any situation.</p></div>
+        <div class="p"><h3>100/100 Breeding</h3><p>Joint training sessions with other guilds, high daily activity, and dedicated support with breeding 100/100 horses.</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <img src="logo.jpg" alt="Impulse">
+  <div class="links">
+    <a data-u="dc" target="_blank" rel="noopener">Discord</a>
+    <a data-u="tw" target="_blank" rel="noopener">Twitch</a>
+    <a data-u="ig" target="_blank" rel="noopener">Instagram</a>
+    <a data-u="vk" target="_blank" rel="noopener">VK</a>
+    <a id="fl" onclick="st('about')">About Impulse</a>
+  </div>
+  <p class="meta">Impulse Guild • Founded: 11.02.23 • Opened: 24.05.24 • Contact: @distinctions (Discord) • <a data-u="vkp" target="_blank" rel="noopener">vk.ru/razau</a> (VK)</p>
+</footer>
+<script>
+function st(t){
+  document.getElementById('ph').classList.toggle('active',t==='home');
+  document.getElementById('pa').classList.toggle('active',t==='about');
+  document.getElementById('nh').classList.toggle('active',t==='home');
+  document.getElementById('na').classList.toggle('active',t==='about');
+  var f=document.getElementById('fl');
+  f.textContent=t==='home'?'About Impulse':'Back to Home';
+  f.setAttribute('onclick',"st('"+(t==='home'?'about':'home')+"')");
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+(function(){
+  var l=document.createElement('link');l.rel='stylesheet';
+  l.href=atob('aHR0cHM6Ly9mb250cy5nb29nbGVhcGlzLmNvbS9jc3MyP2ZhbWlseT1SYWpkaGFuaTp3Z2h0QDQwMDs1MDA7NjAwOzcwMCZkaXNwbGF5PXN3YXA=');
+  document.head.appendChild(l);
+  var u={
+    dc:atob('aHR0cHM6Ly9kaXNjb3JkLmdnL1JiUVRCYnpDdmY='),
+    tw:atob('aHR0cHM6Ly93d3cudHdpdGNoLnR2L2ltcHVsc2VfYW8='),
+    ig:atob('aHR0cHM6Ly93d3cuaW5zdGFncmFtLmNvbS9pbXB1bHNlLmFv'),
+    vk:atob('aHR0cHM6Ly92ay5ydS9pbXB1bHNlX2Fv'),
+    vkp:atob('aHR0cHM6Ly92ay5ydS9yYXphdQ=='),
+    ap:atob('aHR0cHM6Ly9pbXB1bHNlLWd1aWxkLmZpbGxvdXQuY29tL2FwcGxpY2F0aW9u')
+  };
+  document.querySelectorAll('[data-u]').forEach(function(e){e.href=u[e.getAttribute('data-u')];});
+})();
+</script>
+</body>
+</html>
+
+
